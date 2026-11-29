@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Arabic Fluency Studio</title>
+  <style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#0c0b0a;color:#f2eee4;font:16px system-ui,sans-serif}.loading{max-width:32rem;padding:2rem;text-align:center}.error{color:#ffb4a7}</style>
+</head>
+<body>
+  <main class="loading" aria-live="polite">Loading Arabic Fluency Studio…</main>
+  <script>
+    (async () => {
+      try {
+        if (!("DecompressionStream" in window)) throw new Error("This browser is too old to open the course.");
+        const response = await fetch("course.html.gz", { cache: "no-cache" });
+        if (!response.ok) throw new Error("The course content could not be loaded.");
+        const stream = response.body.pipeThrough(new DecompressionStream("gzip"));
+        const html = await new Response(stream).text();
+        document.open(); document.write(html); document.close();
+      } catch (error) {
+        document.querySelector("main").innerHTML = '<p class="error">Unable to open the course.</p><p>Please use a current version of Chrome, Edge, Firefox, or Safari and reload this page.</p>';
+      }
+    })();
+  </script>
+</body>
+</html>
